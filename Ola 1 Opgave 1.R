@@ -3,6 +3,7 @@
 # =====================================================
 
 library(readr)   # pakke med parse_number(), som laver tekst om til tal
+options(scipen = 999)   # vis store tal som 45000000 i stedet for 4.5e+07
 
 
 # ---- Indlæs data ----
@@ -24,8 +25,8 @@ bolig$størrelse <- parse_number(bolig$størrelse, locale = dansk)
 # ---- Opgave 1.1: Find data ----
 
 # Find husene fra billederne (tallet til venstre i outputtet er rækkenummeret)
-subset(bolig, vej == "tousvej" & vejnr == "106")   
-subset(bolig, vej == "egevej" & vejnr == "20")     
+subset(bolig, vej == "tousvej" & vejnr == "106")   # række 71
+subset(bolig, vej == "egevej" & vejnr == "20")     # række 2202
 
 # Tousvej: hvilken pris passer med kvmpris 41.595?
 # pris / kvmpris = det areal, Boligsiden har regnet med
@@ -52,6 +53,12 @@ subset(bolig, vej == "pilevang" & vejnr == "5")       # række 213 (blok 1)
 
 # Antal NA i hver kolonne
 colSums(is.na(bolig))
+
+# Mangler de fire adressekolonner i de samme rækker?
+sum(is.na(bolig$vej) & is.na(bolig$vejnr) & is.na(bolig$postnr) & is.na(bolig$by))   # 173 -> ja
+
+# De 5 rækker uden nøgletal: 2 tomme rækker + 3 med kun adresse og pris
+subset(bolig, is.na(kvmpris))
 
 # Del boligerne op efter, om de har en adresse (uden de 2 tomme rækker)
 uden_adresse <- subset(bolig, is.na(vej) & !is.na(pris))       # 171 boliger
@@ -111,6 +118,7 @@ bolig[194:209, ]
 
 # Ekstreme priser: Esbjerg (blok 1) og Klampenborg (blok 2)
 bolig[c(329, 1256), ]
-10657 * 193        # ca. 2,1 mio. kr. -> Esbjerg til 45 mio. kr. er en fejl
-51000000 / 169014  # 302 m2 -> passer med 285 m2, Klampenborg er reel
 
+10657 * 193      # ca. 2,1 mio. kr. -> Esbjerg til 45 mio. kr. er en fejl
+
+51000000 / 169014  # 302 m2 -> passer med 285 m2, Klampenborg er reel
