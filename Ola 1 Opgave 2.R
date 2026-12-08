@@ -139,6 +139,7 @@ mean(forhold < 1)                       # 0,89 = oftest lavere (vægtet areal)
 bolig$postnr <- as.factor(bolig$postnr)
 length(table(bolig$postnr))     # 494 postnumre
 sum(table(bolig$postnr) < 5)    # 318 har under 5 boliger -> brug storby
+subset(bolig, postnr_tal < 1000)   # 3 rækker med postnummer 0 eller 1 (fejl)
 
 
 # ---- Opgave 2.2: Korrelation ----
@@ -244,4 +245,3 @@ summary(model7)   # R2 0,3874. Grund og værelser ikke signifikante
 
 # R2 = korrelationen i anden
 cor(data_lm$kvmpris, data_lm$mdudg)^2   # 0,656 = R2 i model 5
-
