@@ -62,12 +62,14 @@ data3
 
 # ---- Graf: procentvis ændring fra uge 1-3 til uge 7-9 ----
 
-start <- as.numeric(data3[1, c("A", "B", "C", "D")])   # uge 1-3
-slut  <- as.numeric(data3[3, c("A", "B", "C", "D")])   # uge 7-9
+# Række 1 i data3 er uge 1-3, række 3 er uge 7-9
+start <- c(data3$A[1], data3$B[1], data3$C[1], data3$D[1])
+slut  <- c(data3$A[3], data3$B[3], data3$C[3], data3$D[3])
 
 aendring <- data.frame(Klasse  = c("A", "B", "C", "D"),
                        Procent = (slut - start) / start * 100)
-aendring$Tekst   <- paste0(format(round(aendring$Procent, 1), decimal.mark = ","), " %")
+# Tekst til søjlerne, fx "53,8 %"
+aendring$Tekst <- paste0(format(round(aendring$Procent, 1), decimal.mark = ",", trim = TRUE), " %")
 aendring
 
 graf1 <- ggplot(aendring, aes(x = Klasse, y = Procent, fill = Klasse)) +
@@ -101,3 +103,4 @@ graf1 <- ggplot(aendring, aes(x = Klasse, y = Procent, fill = Klasse)) +
         plot.margin = margin(20, 25, 15, 20))
 graf1
 ggsave("graf1_opg4.png", graf1, width = 10, height = 6, dpi = 300, bg = "white")   # gem som png
+
