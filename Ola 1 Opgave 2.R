@@ -91,7 +91,7 @@ median(data_lm$størrelse)   # 150 m2
 mean(data_lm$størrelse)     # 157 m2
 sd(data_lm$størrelse)       # 52 m2
 
-# Ekstreme værdier
+# Outliers
 # Kvartiler (samme tal som 1st Qu. og 3rd Qu. i summary)
 q1 <- quantile(data_lm$kvmpris, 0.25)   # 8.896 kr.
 q3 <- quantile(data_lm$kvmpris, 0.75)   # 23.772 kr.
@@ -102,7 +102,7 @@ graense                                                    # 46.084 kr.
 sum(data_lm$kvmpris > graense)                             # 148 boliger (6 %)
 mean(data_lm$kvmpris >= 5000 & data_lm$kvmpris <= 25000)   # 0,70 = 7 ud af 10
 
-# Graf 1: Ekstreme kvadratmeterpriser (histogram)
+# Graf 1: Outliers i kvadratmeterprisen (histogram)
 
 # Alt over 100.000 kr. samles i en søjle "100+"
 data_lm$kvm_graf <- pmin(data_lm$kvmpris / 1000, 101)
@@ -125,7 +125,7 @@ graf1 <- ggplot(data_lm, aes(x = kvm_graf, fill = kvmpris > graense)) +
 graf1
 ggsave("graf1.png", graf1, width = 10, height = 6, dpi = 300, bg = "white")
 
-# De mest ekstreme boliger. Jeg sletter dem ikke
+# De mest ekstreme outliers. Jeg sletter dem ikke
 subset(bolig, opført < 1500)      # Hobro: år 1200
 subset(bolig, størrelse < 20)     # Fjerritslev: 10 m2
 subset(bolig, pris >= 45000000)   # Klampenborg, Valby, Esbjerg (Esbjerg = fejl)
@@ -234,10 +234,9 @@ graf3 <- ggplot(data6, aes(x = storby, y = kvmpris / 1000, fill = storby)) +
 graf3
 ggsave("graf3.png", graf3, width = 10, height = 6, dpi = 300, bg = "white")
 
-#Ekstra Analyse: Model 7: flere x på en gang (Multipel lineær regression)
+# Ekstra analyse - model 7: flere x på en gang
 model7 <- lm(kvmpris ~ storby + størrelse + grund +
                værelser + alder, data = data6)
-
 summary(model7)   # R2 0,3874. Grund og værelser ikke signifikante
 
 
